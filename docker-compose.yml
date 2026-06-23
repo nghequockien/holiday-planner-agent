@@ -1,0 +1,24 @@
+services:
+  api:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: sh -c "corepack enable && pnpm install && pnpm --filter api dev"
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/workspace
+    env_file:
+      - .env
+
+  web:
+    image: node:20-alpine
+    working_dir: /workspace
+    command: sh -c "corepack enable && pnpm install && pnpm --filter web dev"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/workspace
+    depends_on:
+      - api
+    env_file:
+      - .env

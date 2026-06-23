@@ -1,0 +1,11 @@
+{
+  "name": "holiday-foundry-langgraph-external-agent-demo",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter web --filter api dev",
+    "build": "pnpm --filter web build && pnpm --filter api build",
+    "start": "pnpm --filter api start",
+    "clean": "rm -rf node_modules apps/*/node_modules apps/*/dist apps/web/dist"
+  }
+}
